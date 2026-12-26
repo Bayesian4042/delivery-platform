@@ -1,0 +1,15 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+minimumReleaseAge: 1440
+
+allowBuilds:
+  '@parcel/watcher': true
+  '@scarf/scarf': false
+  '@prisma/engines': true
+  esbuild: true
+  lefthook: true
+  msgpackr-extract: false
+  'pnpm': true
+  prisma: true

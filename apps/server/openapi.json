@@ -1,0 +1,3364 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/health/live": {
+      "get": {
+        "operationId": "Health_live",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The Health Check is successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/TerminusHealthCheckResult"
+                    }
+                  ],
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "ok",
+                        "degraded"
+                      ],
+                      "example": "ok"
+                    },
+                    "error": {
+                      "example": {}
+                    },
+                    "details": {
+                      "example": {
+                        "database": {
+                          "status": "up",
+                          "responseTime": 12
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The Health Check is not successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/TerminusHealthCheckResult"
+                    }
+                  ],
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "error",
+                        "shutting_down"
+                      ],
+                      "example": "error"
+                    },
+                    "error": {
+                      "example": {
+                        "redis": {
+                          "status": "down",
+                          "message": "Could not connect",
+                          "responseTime": 3005
+                        }
+                      }
+                    },
+                    "details": {
+                      "example": {
+                        "database": {
+                          "status": "up",
+                          "responseTime": 12
+                        },
+                        "redis": {
+                          "status": "down",
+                          "message": "Could not connect",
+                          "responseTime": 3005
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Health"
+        ]
+      }
+    },
+    "/api/health/ready": {
+      "get": {
+        "operationId": "Health_ready",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The Health Check is successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/TerminusHealthCheckResult"
+                    }
+                  ],
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "ok",
+                        "degraded"
+                      ],
+                      "example": "ok"
+                    },
+                    "error": {
+                      "example": {}
+                    },
+                    "details": {
+                      "example": {
+                        "database": {
+                          "status": "up",
+                          "responseTime": 12
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The Health Check is not successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/TerminusHealthCheckResult"
+                    }
+                  ],
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "error",
+                        "shutting_down"
+                      ],
+                      "example": "error"
+                    },
+                    "error": {
+                      "example": {
+                        "redis": {
+                          "status": "down",
+                          "message": "Could not connect",
+                          "responseTime": 3005
+                        }
+                      }
+                    },
+                    "details": {
+                      "example": {
+                        "database": {
+                          "status": "up",
+                          "responseTime": 12
+                        },
+                        "redis": {
+                          "status": "down",
+                          "message": "Could not connect",
+                          "responseTime": 3005
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Health"
+        ]
+      }
+    },
+    "/api/users": {
+      "get": {
+        "operationId": "Users_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UserDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/users/me": {
+      "get": {
+        "operationId": "Users_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/users/{id}": {
+      "patch": {
+        "operationId": "Users_rename",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameUserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Users"
+        ]
+      },
+      "get": {
+        "operationId": "Users_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/projects": {
+      "get": {
+        "operationId": "Projects_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProjectSummaryDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/api/projects/{projectId}": {
+      "get": {
+        "operationId": "Projects_find",
+        "parameters": [
+          {
+            "name": "projectId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/api/projects/{projectId}/changes/{changeId}": {
+      "get": {
+        "operationId": "Projects_findChange",
+        "parameters": [
+          {
+            "name": "projectId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "name": "changeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangeDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/api/projects/{projectId}/changes/{changeId}/proposal": {
+      "post": {
+        "operationId": "Projects_propose",
+        "parameters": [
+          {
+            "name": "projectId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "name": "changeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProposeOptionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangeDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/api/projects/{projectId}/changes/{changeId}/submission": {
+      "post": {
+        "operationId": "Projects_submit",
+        "parameters": [
+          {
+            "name": "projectId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "name": "changeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitChangeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangeDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/api/projects/{projectId}/changes/{changeId}/decisions": {
+      "post": {
+        "operationId": "Projects_decide",
+        "parameters": [
+          {
+            "name": "projectId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
+            "name": "changeId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecideChangeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangeDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/api/accounts": {
+      "get": {
+        "operationId": "Accounts_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AccountSummaryDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Accounts"
+        ]
+      }
+    },
+    "/api/accounts/{accountId}": {
+      "get": {
+        "operationId": "Accounts_find",
+        "parameters": [
+          {
+            "name": "accountId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Accounts"
+        ]
+      }
+    },
+    "/api/team": {
+      "get": {
+        "operationId": "Team_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TeamMemberDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Team"
+        ]
+      }
+    },
+    "/api/pipeline": {
+      "get": {
+        "operationId": "Pipeline_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DealDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Pipeline"
+        ]
+      }
+    },
+    "/api/feature-flags": {
+      "get": {
+        "operationId": "FeatureFlags_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FeatureFlagDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "FeatureFlags"
+        ]
+      }
+    },
+    "/api/feature-flags/{key}": {
+      "patch": {
+        "operationId": "FeatureFlags_update",
+        "parameters": [
+          {
+            "name": "key",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateFeatureFlagDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeatureFlagDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "FeatureFlags"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "API",
+    "description": "",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "schemas": {
+      "TerminusHealthIndicatorResult": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "up",
+              "degraded",
+              "down"
+            ],
+            "description": "The status of this health indicator"
+          },
+          "responseTime": {
+            "type": "number",
+            "description": "Time the health indicator took to respond, in ms"
+          },
+          "cachedResponse": {
+            "type": "boolean",
+            "description": "Whether this result was served from the cache"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "TerminusHealthCheckResult": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "error",
+              "ok",
+              "degraded",
+              "shutting_down"
+            ],
+            "example": "ok"
+          },
+          "info": {
+            "type": "object",
+            "additionalProperties": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/TerminusHealthIndicatorResult"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              ]
+            },
+            "example": {
+              "database": {
+                "status": "up",
+                "responseTime": 12
+              }
+            },
+            "nullable": true
+          },
+          "error": {
+            "type": "object",
+            "additionalProperties": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/TerminusHealthIndicatorResult"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              ]
+            },
+            "example": {},
+            "nullable": true
+          },
+          "details": {
+            "type": "object",
+            "additionalProperties": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/TerminusHealthIndicatorResult"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              ]
+            },
+            "example": {
+              "database": {
+                "status": "up",
+                "responseTime": 12
+              }
+            }
+          }
+        },
+        "required": [
+          "status",
+          "details"
+        ]
+      },
+      "RenameUserDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Display name."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "ProposeOptionDto": {
+        "type": "object",
+        "properties": {
+          "option": {
+            "type": "string",
+            "enum": [
+              "absorb",
+              "fund",
+              "swap"
+            ]
+          },
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "The proposal version the caller last saw."
+          }
+        },
+        "required": [
+          "option",
+          "expectedVersion"
+        ]
+      },
+      "SubmitChangeDto": {
+        "type": "object",
+        "properties": {
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "expectedVersion"
+        ]
+      },
+      "DecideChangeDto": {
+        "type": "object",
+        "properties": {
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "approve",
+              "reject"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "verdict",
+          "expectedVersion"
+        ]
+      },
+      "UpdateFeatureFlagDto": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether the flag is on."
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      },
+      "UserDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "User id."
+          },
+          "name": {
+            "type": "string",
+            "description": "Display name."
+          },
+          "email": {
+            "type": "string",
+            "description": "Email address."
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "user"
+            ],
+            "description": "`admin` or `user`."
+          },
+          "emailVerified": {
+            "type": "boolean",
+            "description": "Whether the address has been confirmed."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "email",
+          "role",
+          "emailVerified"
+        ],
+        "additionalProperties": false
+      },
+      "ProjectSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "clientName": {
+            "type": "string"
+          },
+          "stage": {
+            "type": "string"
+          },
+          "stagePosition": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "index": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "1-based position; 0 when the stage is unknown."
+              },
+              "total": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "key",
+              "label",
+              "index",
+              "total"
+            ],
+            "additionalProperties": false
+          },
+          "lead": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string",
+                "description": "Stable role key."
+              },
+              "roleLabel": {
+                "type": "string",
+                "description": "Current workspace label."
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "role",
+              "roleLabel"
+            ],
+            "additionalProperties": false
+          },
+          "team": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string",
+                  "description": "Stable role key."
+                },
+                "roleLabel": {
+                  "type": "string",
+                  "description": "Current workspace label."
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "role",
+                "roleLabel"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Everyone carrying work on the project, lead first."
+          },
+          "mine": {
+            "type": "boolean",
+            "description": "The viewer leads or owns work on this project."
+          },
+          "marginBp": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Current baseline margin in basis points. Null for client viewers.",
+            "nullable": true
+          },
+          "targetMarginBp": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "nullable": true
+          },
+          "finishDate": {
+            "type": "string",
+            "description": "Calendar date, YYYY-MM-DD."
+          },
+          "baselineVersion": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "progressPercent": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "openChanges": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Change requests without a final decision."
+          },
+          "health": {
+            "type": "string",
+            "enum": [
+              "blocked",
+              "at_risk",
+              "on_track",
+              "no_update"
+            ]
+          },
+          "healthReason": {
+            "type": "string"
+          },
+          "next": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "decision",
+                  "milestone",
+                  "none"
+                ]
+              },
+              "label": {
+                "type": "string",
+                "description": "Short form for lists, e.g. \"CR-014 decision\"."
+              },
+              "dueDate": {
+                "type": "string",
+                "description": "Calendar date, YYYY-MM-DD.",
+                "nullable": true
+              },
+              "headline": {
+                "type": "string"
+              },
+              "consequence": {
+                "type": "string"
+              },
+              "changeId": {
+                "type": "string",
+                "nullable": true
+              },
+              "milestone": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "dueDate": {
+                    "type": "string",
+                    "description": "Calendar date, YYYY-MM-DD."
+                  },
+                  "owner": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "role": {
+                        "type": "string",
+                        "description": "Stable role key."
+                      },
+                      "roleLabel": {
+                        "type": "string",
+                        "description": "Current workspace label."
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "role",
+                      "roleLabel"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "evidence": {
+                    "type": "string"
+                  },
+                  "done": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "dueDate",
+                  "owner",
+                  "evidence",
+                  "done"
+                ],
+                "additionalProperties": false,
+                "nullable": true
+              }
+            },
+            "required": [
+              "kind",
+              "label",
+              "dueDate",
+              "headline",
+              "consequence",
+              "changeId",
+              "milestone"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "name",
+          "accountId",
+          "clientName",
+          "stage",
+          "stagePosition",
+          "lead",
+          "team",
+          "mine",
+          "marginBp",
+          "targetMarginBp",
+          "finishDate",
+          "baselineVersion",
+          "progressPercent",
+          "openChanges",
+          "health",
+          "healthReason",
+          "next"
+        ],
+        "additionalProperties": false
+      },
+      "ProjectDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "accountId": {
+            "type": "string"
+          },
+          "clientName": {
+            "type": "string"
+          },
+          "stage": {
+            "type": "string"
+          },
+          "stagePosition": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "index": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "1-based position; 0 when the stage is unknown."
+              },
+              "total": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "key",
+              "label",
+              "index",
+              "total"
+            ],
+            "additionalProperties": false
+          },
+          "lead": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string",
+                "description": "Stable role key."
+              },
+              "roleLabel": {
+                "type": "string",
+                "description": "Current workspace label."
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "role",
+              "roleLabel"
+            ],
+            "additionalProperties": false
+          },
+          "team": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string",
+                  "description": "Stable role key."
+                },
+                "roleLabel": {
+                  "type": "string",
+                  "description": "Current workspace label."
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "role",
+                "roleLabel"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Everyone carrying work on the project, lead first."
+          },
+          "mine": {
+            "type": "boolean",
+            "description": "The viewer leads or owns work on this project."
+          },
+          "marginBp": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Current baseline margin in basis points. Null for client viewers.",
+            "nullable": true
+          },
+          "targetMarginBp": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "nullable": true
+          },
+          "finishDate": {
+            "type": "string",
+            "description": "Calendar date, YYYY-MM-DD."
+          },
+          "baselineVersion": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "progressPercent": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "openChanges": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Change requests without a final decision."
+          },
+          "health": {
+            "type": "string",
+            "enum": [
+              "blocked",
+              "at_risk",
+              "on_track",
+              "no_update"
+            ]
+          },
+          "healthReason": {
+            "type": "string"
+          },
+          "next": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "decision",
+                  "milestone",
+                  "none"
+                ]
+              },
+              "label": {
+                "type": "string",
+                "description": "Short form for lists, e.g. \"CR-014 decision\"."
+              },
+              "dueDate": {
+                "type": "string",
+                "description": "Calendar date, YYYY-MM-DD.",
+                "nullable": true
+              },
+              "headline": {
+                "type": "string"
+              },
+              "consequence": {
+                "type": "string"
+              },
+              "changeId": {
+                "type": "string",
+                "nullable": true
+              },
+              "milestone": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "dueDate": {
+                    "type": "string",
+                    "description": "Calendar date, YYYY-MM-DD."
+                  },
+                  "owner": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "role": {
+                        "type": "string",
+                        "description": "Stable role key."
+                      },
+                      "roleLabel": {
+                        "type": "string",
+                        "description": "Current workspace label."
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "role",
+                      "roleLabel"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "evidence": {
+                    "type": "string"
+                  },
+                  "done": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "dueDate",
+                  "owner",
+                  "evidence",
+                  "done"
+                ],
+                "additionalProperties": false,
+                "nullable": true
+              }
+            },
+            "required": [
+              "kind",
+              "label",
+              "dueDate",
+              "headline",
+              "consequence",
+              "changeId",
+              "milestone"
+            ],
+            "additionalProperties": false
+          },
+          "viewer": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              },
+              "roleLabel": {
+                "type": "string"
+              },
+              "side": {
+                "type": "string",
+                "enum": [
+                  "internal",
+                  "client"
+                ]
+              },
+              "capabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "propose_change",
+                    "approve_commercial",
+                    "approve_money",
+                    "client_consent",
+                    "see_financials"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "name",
+              "role",
+              "roleLabel",
+              "side",
+              "capabilities"
+            ],
+            "additionalProperties": false
+          },
+          "baseline": {
+            "type": "object",
+            "properties": {
+              "hours": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "costPaise": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Forecast cost in paise. Null when the viewer may not see internal finances.",
+                "nullable": true
+              },
+              "contractPaise": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Contract value in paise."
+              },
+              "profitPaise": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Gross profit in paise. Null when the viewer may not see internal finances.",
+                "nullable": true
+              },
+              "marginBp": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "Gross margin in basis points. Null without revenue or access.",
+                "nullable": true
+              },
+              "finishDate": {
+                "type": "string",
+                "description": "Calendar date, YYYY-MM-DD."
+              },
+              "version": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "reason": {
+                "type": "string"
+              },
+              "createdAt": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "hours",
+              "costPaise",
+              "contractPaise",
+              "profitPaise",
+              "marginBp",
+              "finishDate",
+              "version",
+              "reason",
+              "createdAt"
+            ],
+            "additionalProperties": false
+          },
+          "gates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "passed": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "sourceVersion": {
+                  "type": "string"
+                },
+                "syncedAt": {
+                  "type": "string"
+                },
+                "owner": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "role": {
+                      "type": "string",
+                      "description": "Stable role key."
+                    },
+                    "roleLabel": {
+                      "type": "string",
+                      "description": "Current workspace label."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "role",
+                    "roleLabel"
+                  ],
+                  "additionalProperties": false
+                },
+                "exceptions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string"
+                      },
+                      "count": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "owner": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "role": {
+                            "type": "string",
+                            "description": "Stable role key."
+                          },
+                          "roleLabel": {
+                            "type": "string",
+                            "description": "Current workspace label."
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "role",
+                          "roleLabel"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "count",
+                      "owner"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "unit",
+                "total",
+                "passed",
+                "sourceVersion",
+                "syncedAt",
+                "owner",
+                "exceptions"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "milestones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "dueDate": {
+                  "type": "string",
+                  "description": "Calendar date, YYYY-MM-DD."
+                },
+                "owner": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "role": {
+                      "type": "string",
+                      "description": "Stable role key."
+                    },
+                    "roleLabel": {
+                      "type": "string",
+                      "description": "Current workspace label."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "role",
+                    "roleLabel"
+                  ],
+                  "additionalProperties": false
+                },
+                "evidence": {
+                  "type": "string"
+                },
+                "done": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "dueDate",
+                "owner",
+                "evidence",
+                "done"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "workPackages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "deliverable": {
+                  "type": "string"
+                },
+                "hours": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "hoursSpent": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "not_started",
+                    "in_progress",
+                    "done"
+                  ]
+                },
+                "optional": {
+                  "type": "boolean"
+                },
+                "phase": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "owner": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "role": {
+                      "type": "string",
+                      "description": "Stable role key."
+                    },
+                    "roleLabel": {
+                      "type": "string",
+                      "description": "Current workspace label."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "role",
+                    "roleLabel"
+                  ],
+                  "additionalProperties": false,
+                  "nullable": true
+                }
+              },
+              "required": [
+                "id",
+                "code",
+                "title",
+                "deliverable",
+                "hours",
+                "hoursSpent",
+                "status",
+                "optional",
+                "phase",
+                "owner"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "proposed",
+                    "in_approval",
+                    "approved",
+                    "rejected"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "code",
+                "title",
+                "state"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "name",
+          "accountId",
+          "clientName",
+          "stage",
+          "stagePosition",
+          "lead",
+          "team",
+          "mine",
+          "marginBp",
+          "targetMarginBp",
+          "finishDate",
+          "baselineVersion",
+          "progressPercent",
+          "openChanges",
+          "health",
+          "healthReason",
+          "next",
+          "viewer",
+          "baseline",
+          "gates",
+          "milestones",
+          "workPackages",
+          "changes"
+        ],
+        "additionalProperties": false
+      },
+      "ChangeDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "request": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "requester": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string",
+                "description": "Stable role key."
+              },
+              "roleLabel": {
+                "type": "string",
+                "description": "Current workspace label."
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "role",
+              "roleLabel"
+            ],
+            "additionalProperties": false
+          },
+          "estimator": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string",
+                "description": "Stable role key."
+              },
+              "roleLabel": {
+                "type": "string",
+                "description": "Current workspace label."
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "role",
+              "roleLabel"
+            ],
+            "additionalProperties": false
+          },
+          "extraHours": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "scopeClause": {
+            "type": "string"
+          },
+          "classification": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "open",
+              "proposed",
+              "in_approval",
+              "approved",
+              "rejected"
+            ]
+          },
+          "proposedOption": {
+            "type": "string",
+            "enum": [
+              "absorb",
+              "fund",
+              "swap",
+              null
+            ],
+            "nullable": true
+          },
+          "proposalVersion": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "stale": {
+            "type": "boolean",
+            "description": "The baseline moved after this proposal was frozen."
+          },
+          "comparison": {
+            "type": "object",
+            "properties": {
+              "original": {
+                "type": "object",
+                "properties": {
+                  "hours": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "costPaise": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991,
+                    "description": "Forecast cost in paise. Null when the viewer may not see internal finances.",
+                    "nullable": true
+                  },
+                  "contractPaise": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991,
+                    "description": "Contract value in paise."
+                  },
+                  "profitPaise": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991,
+                    "description": "Gross profit in paise. Null when the viewer may not see internal finances.",
+                    "nullable": true
+                  },
+                  "marginBp": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991,
+                    "description": "Gross margin in basis points. Null without revenue or access.",
+                    "nullable": true
+                  },
+                  "finishDate": {
+                    "type": "string",
+                    "description": "Calendar date, YYYY-MM-DD."
+                  }
+                },
+                "required": [
+                  "hours",
+                  "costPaise",
+                  "contractPaise",
+                  "profitPaise",
+                  "marginBp",
+                  "finishDate"
+                ],
+                "additionalProperties": false
+              },
+              "scenarios": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string",
+                      "enum": [
+                        "absorb",
+                        "fund",
+                        "swap"
+                      ]
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "object",
+                      "properties": {
+                        "hours": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "costPaise": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "description": "Forecast cost in paise. Null when the viewer may not see internal finances.",
+                          "nullable": true
+                        },
+                        "contractPaise": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "description": "Contract value in paise."
+                        },
+                        "profitPaise": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "description": "Gross profit in paise. Null when the viewer may not see internal finances.",
+                          "nullable": true
+                        },
+                        "marginBp": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991,
+                          "description": "Gross margin in basis points. Null without revenue or access.",
+                          "nullable": true
+                        },
+                        "finishDate": {
+                          "type": "string",
+                          "description": "Calendar date, YYYY-MM-DD."
+                        }
+                      },
+                      "required": [
+                        "hours",
+                        "costPaise",
+                        "contractPaise",
+                        "profitPaise",
+                        "marginBp",
+                        "finishDate"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "feasible": {
+                      "type": "boolean"
+                    },
+                    "blockers": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "conditions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "deferredPackages": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "extraWorkingDays": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "approvers": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Role labels whose approval this option needs."
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "title",
+                    "summary",
+                    "outcome",
+                    "feasible",
+                    "blockers",
+                    "conditions",
+                    "deferredPackages",
+                    "extraWorkingDays",
+                    "approvers"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "recommended": {
+                "type": "string",
+                "enum": [
+                  "absorb",
+                  "fund",
+                  "swap",
+                  null
+                ],
+                "nullable": true
+              },
+              "headline": {
+                "type": "string"
+              },
+              "consequence": {
+                "type": "string"
+              },
+              "assumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "internalAssumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Rates and targets. Empty for client viewers."
+              }
+            },
+            "required": [
+              "original",
+              "scenarios",
+              "recommended",
+              "headline",
+              "consequence",
+              "assumptions",
+              "internalAssumptions"
+            ],
+            "additionalProperties": false
+          },
+          "approvals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "step": {
+                  "type": "string",
+                  "enum": [
+                    "internal",
+                    "client"
+                  ]
+                },
+                "label": {
+                  "type": "string",
+                  "description": "Who decides: the recorded role label once decided, otherwise the roles that may."
+                },
+                "personName": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "decision": {
+                  "type": "string",
+                  "enum": [
+                    "approve",
+                    "reject",
+                    "pending"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "decidedAt": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "step",
+                "label",
+                "personName",
+                "decision",
+                "reason",
+                "decidedAt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "personName": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "proposalVersion": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "createdAt": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "personName",
+                "action",
+                "detail",
+                "proposalVersion",
+                "createdAt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "viewer": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "type": "string"
+              },
+              "roleLabel": {
+                "type": "string"
+              },
+              "canPropose": {
+                "type": "boolean"
+              },
+              "canDecide": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "role",
+              "roleLabel",
+              "canPropose",
+              "canDecide"
+            ],
+            "additionalProperties": false
+          },
+          "project": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "accountId": {
+                "type": "string"
+              },
+              "clientName": {
+                "type": "string"
+              },
+              "lead": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "role": {
+                    "type": "string",
+                    "description": "Stable role key."
+                  },
+                  "roleLabel": {
+                    "type": "string",
+                    "description": "Current workspace label."
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "role",
+                  "roleLabel"
+                ],
+                "additionalProperties": false
+              },
+              "stage": {
+                "type": "string"
+              },
+              "baselineVersion": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "id",
+              "code",
+              "name",
+              "accountId",
+              "clientName",
+              "lead",
+              "stage",
+              "baselineVersion"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "title",
+          "request",
+          "rationale",
+          "source",
+          "requester",
+          "estimator",
+          "extraHours",
+          "scopeClause",
+          "classification",
+          "createdAt",
+          "state",
+          "proposedOption",
+          "proposalVersion",
+          "stale",
+          "comparison",
+          "approvals",
+          "events",
+          "viewer",
+          "project"
+        ],
+        "additionalProperties": false
+      },
+      "AccountSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string",
+                "description": "Stable role key."
+              },
+              "roleLabel": {
+                "type": "string",
+                "description": "Current workspace label."
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "role",
+              "roleLabel"
+            ],
+            "additionalProperties": false,
+            "nullable": true
+          },
+          "activeProjects": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "needAttention": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "waitingOnClient": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "marginBp": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Contract-weighted current margin. Null for client viewers.",
+            "nullable": true
+          },
+          "targetMarginBp": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "nullable": true
+          },
+          "clientView": {
+            "type": "boolean",
+            "description": "The viewer belongs to this account."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "owner",
+          "activeProjects",
+          "needAttention",
+          "waitingOnClient",
+          "marginBp",
+          "targetMarginBp",
+          "clientView"
+        ],
+        "additionalProperties": false
+      },
+      "AccountDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string",
+                "description": "Stable role key."
+              },
+              "roleLabel": {
+                "type": "string",
+                "description": "Current workspace label."
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "role",
+              "roleLabel"
+            ],
+            "additionalProperties": false,
+            "nullable": true
+          },
+          "activeProjects": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "needAttention": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "waitingOnClient": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "marginBp": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Contract-weighted current margin. Null for client viewers.",
+            "nullable": true
+          },
+          "targetMarginBp": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "nullable": true
+          },
+          "clientView": {
+            "type": "boolean",
+            "description": "The viewer belongs to this account."
+          },
+          "since": {
+            "type": "string",
+            "description": "Calendar date, YYYY-MM-DD."
+          },
+          "clients": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string",
+                  "description": "Stable role key."
+                },
+                "roleLabel": {
+                  "type": "string",
+                  "description": "Current workspace label."
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "role",
+                "roleLabel"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "delivery": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "person": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "role": {
+                      "type": "string",
+                      "description": "Stable role key."
+                    },
+                    "roleLabel": {
+                      "type": "string",
+                      "description": "Current workspace label."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "role",
+                    "roleLabel"
+                  ],
+                  "additionalProperties": false
+                },
+                "projects": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "person",
+                "projects"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "waiting": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "decision",
+                    "milestone"
+                  ]
+                },
+                "title": {
+                  "type": "string"
+                },
+                "projectId": {
+                  "type": "string"
+                },
+                "projectName": {
+                  "type": "string"
+                },
+                "changeId": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "who": {
+                  "type": "string"
+                },
+                "since": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "dueDate": {
+                  "type": "string",
+                  "description": "Calendar date, YYYY-MM-DD.",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "kind",
+                "title",
+                "projectId",
+                "projectName",
+                "changeId",
+                "who",
+                "since",
+                "dueDate"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "responseDays": {
+            "description": "Average days from asking the client to their decision. Null until they have decided something.",
+            "type": "number",
+            "nullable": true
+          },
+          "upcoming": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "dueDate": {
+                  "type": "string",
+                  "description": "Calendar date, YYYY-MM-DD."
+                },
+                "owner": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "role": {
+                      "type": "string",
+                      "description": "Stable role key."
+                    },
+                    "roleLabel": {
+                      "type": "string",
+                      "description": "Current workspace label."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "role",
+                    "roleLabel"
+                  ],
+                  "additionalProperties": false
+                },
+                "projectId": {
+                  "type": "string"
+                },
+                "projectName": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "dueDate",
+                "owner",
+                "projectId",
+                "projectName"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "accountId": {
+                  "type": "string"
+                },
+                "clientName": {
+                  "type": "string"
+                },
+                "stage": {
+                  "type": "string"
+                },
+                "stagePosition": {
+                  "type": "object",
+                  "properties": {
+                    "key": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "index": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "1-based position; 0 when the stage is unknown."
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "label",
+                    "index",
+                    "total"
+                  ],
+                  "additionalProperties": false
+                },
+                "lead": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "role": {
+                      "type": "string",
+                      "description": "Stable role key."
+                    },
+                    "roleLabel": {
+                      "type": "string",
+                      "description": "Current workspace label."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "role",
+                    "roleLabel"
+                  ],
+                  "additionalProperties": false
+                },
+                "team": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "role": {
+                        "type": "string",
+                        "description": "Stable role key."
+                      },
+                      "roleLabel": {
+                        "type": "string",
+                        "description": "Current workspace label."
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "role",
+                      "roleLabel"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "description": "Everyone carrying work on the project, lead first."
+                },
+                "mine": {
+                  "type": "boolean",
+                  "description": "The viewer leads or owns work on this project."
+                },
+                "marginBp": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "Current baseline margin in basis points. Null for client viewers.",
+                  "nullable": true
+                },
+                "targetMarginBp": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "nullable": true
+                },
+                "finishDate": {
+                  "type": "string",
+                  "description": "Calendar date, YYYY-MM-DD."
+                },
+                "baselineVersion": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "progressPercent": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "openChanges": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "description": "Change requests without a final decision."
+                },
+                "health": {
+                  "type": "string",
+                  "enum": [
+                    "blocked",
+                    "at_risk",
+                    "on_track",
+                    "no_update"
+                  ]
+                },
+                "healthReason": {
+                  "type": "string"
+                },
+                "next": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "decision",
+                        "milestone",
+                        "none"
+                      ]
+                    },
+                    "label": {
+                      "type": "string",
+                      "description": "Short form for lists, e.g. \"CR-014 decision\"."
+                    },
+                    "dueDate": {
+                      "type": "string",
+                      "description": "Calendar date, YYYY-MM-DD.",
+                      "nullable": true
+                    },
+                    "headline": {
+                      "type": "string"
+                    },
+                    "consequence": {
+                      "type": "string"
+                    },
+                    "changeId": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "milestone": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "dueDate": {
+                          "type": "string",
+                          "description": "Calendar date, YYYY-MM-DD."
+                        },
+                        "owner": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "role": {
+                              "type": "string",
+                              "description": "Stable role key."
+                            },
+                            "roleLabel": {
+                              "type": "string",
+                              "description": "Current workspace label."
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "role",
+                            "roleLabel"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "evidence": {
+                          "type": "string"
+                        },
+                        "done": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "title",
+                        "dueDate",
+                        "owner",
+                        "evidence",
+                        "done"
+                      ],
+                      "additionalProperties": false,
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "label",
+                    "dueDate",
+                    "headline",
+                    "consequence",
+                    "changeId",
+                    "milestone"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "code",
+                "name",
+                "accountId",
+                "clientName",
+                "stage",
+                "stagePosition",
+                "lead",
+                "team",
+                "mine",
+                "marginBp",
+                "targetMarginBp",
+                "finishDate",
+                "baselineVersion",
+                "progressPercent",
+                "openChanges",
+                "health",
+                "healthReason",
+                "next"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "commercial": {
+            "type": "object",
+            "properties": {
+              "soldPaise": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "contractPaise": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "marginBp": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "nullable": true
+              },
+              "targetMarginBp": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "nullable": true
+              },
+              "approvedChangePaise": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "soldPaise",
+              "contractPaise",
+              "marginBp",
+              "targetMarginBp",
+              "approvedChangePaise"
+            ],
+            "additionalProperties": false,
+            "description": "Internal only. Null for client viewers.",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "owner",
+          "activeProjects",
+          "needAttention",
+          "waitingOnClient",
+          "marginBp",
+          "targetMarginBp",
+          "clientView",
+          "since",
+          "clients",
+          "delivery",
+          "waiting",
+          "responseDays",
+          "upcoming",
+          "projects",
+          "commercial"
+        ],
+        "additionalProperties": false
+      },
+      "TeamMemberDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "roleLabel": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "internal",
+              "client"
+            ]
+          },
+          "you": {
+            "type": "boolean"
+          },
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "leads": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "leads"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "openItems": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "Open milestones and gate exceptions this person owns."
+          },
+          "nextDue": {
+            "type": "string",
+            "description": "Calendar date, YYYY-MM-DD.",
+            "nullable": true
+          },
+          "joinedAt": {
+            "type": "string",
+            "description": "Calendar date, YYYY-MM-DD."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "role",
+          "roleLabel",
+          "side",
+          "you",
+          "projects",
+          "openItems",
+          "nextDue",
+          "joinedAt"
+        ],
+        "additionalProperties": false
+      },
+      "DealDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "clientName": {
+            "type": "string"
+          },
+          "stagePosition": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "index": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "total": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "key",
+              "label",
+              "index",
+              "total"
+            ],
+            "additionalProperties": false
+          },
+          "expectedSignDate": {
+            "type": "string",
+            "description": "Calendar date, YYYY-MM-DD."
+          },
+          "estimateHours": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "pricePaise": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "nullable": true
+          },
+          "marginBp": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "nullable": true
+          },
+          "targetMarginBp": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "nullable": true
+          },
+          "solutionLead": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "syncedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "clientName",
+          "stagePosition",
+          "expectedSignDate",
+          "estimateHours",
+          "pricePaise",
+          "marginBp",
+          "targetMarginBp",
+          "solutionLead",
+          "note",
+          "source",
+          "syncedAt"
+        ],
+        "additionalProperties": false
+      },
+      "FeatureFlagDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Stable flag key, such as `ops_maintenance`."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "release",
+              "experiment",
+              "ops",
+              "permission"
+            ],
+            "description": "`release`, `experiment`, `ops`, or `permission`."
+          },
+          "description": {
+            "type": "string",
+            "description": "What the flag controls."
+          },
+          "owner": {
+            "type": "string",
+            "description": "Team that owns the flag."
+          },
+          "apps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Apps that read this flag."
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether the flag is on. A flag with no saved state is off."
+          },
+          "adjustable": {
+            "type": "boolean",
+            "description": "Whether an admin can change this flag. Environment flags cannot."
+          },
+          "expectedRemovalDate": {
+            "description": "Day the flag should be removed. Null for a permanent flag.",
+            "type": "string",
+            "nullable": true
+          },
+          "updatedAt": {
+            "description": "When the state was last saved. Null until the first change.",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "key",
+          "type",
+          "description",
+          "owner",
+          "apps",
+          "enabled",
+          "adjustable",
+          "expectedRemovalDate",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

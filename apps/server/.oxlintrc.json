@@ -1,0 +1,70 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "extends": ["./node_modules/@repo/oxlint-config/base.json"],
+  "rules": {
+    "typescript/no-explicit-any": "off",
+    "typescript/no-floating-promises": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["./*", "../*"],
+            "message": "Import from src with the @/ alias, like '@/shared/auth/auth-user.js'. See .harness/backend-server/architecture.md."
+          }
+        ]
+      }
+    ]
+  },
+  "env": {
+    "node": true
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/modules/*/domain/**",
+        "src/modules/*/ports/**",
+        "src/shared/*/domain/**",
+        "src/shared/*/ports/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["./*", "../*"],
+                "message": "Import from src with the @/ alias, like '@/modules/users/domain/user.entity.js'. See .harness/backend-server/architecture.md."
+              },
+              {
+                "group": [
+                  "@nestjs/*",
+                  "@repo/database",
+                  "@repo/authz",
+                  "!@repo/authz/roles",
+                  "@casl/*",
+                  "**/generated/**",
+                  "better-auth",
+                  "better-auth/*"
+                ],
+                "message": "Domain code stays free of frameworks, auth libraries and the database. Roles come from @repo/authz/roles. See .harness/backend-server/architecture.md."
+              },
+              {
+                "group": [
+                  "@/modules/*/services/**",
+                  "@/modules/*/infrastructure/**",
+                  "@/modules/*/controllers/**",
+                  "@/shared/**",
+                  "!@/shared/*/domain/**",
+                  "!@/shared/exception/domain.exception",
+                  "!@/shared/exception/domain.exception.js"
+                ],
+                "message": "Domain code imports only its own module's domain code and @repo/authz/roles. See .harness/backend-server/architecture.md."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

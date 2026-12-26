@@ -1,0 +1,28 @@
+# dependencies
+node_modules
+.pnp
+.pnp.js
+
+# build output
+dist/
+build
+out/
+.next/
+.swc/
+.turbo
+*.tsbuildinfo
+
+# testing
+coverage
+
+# env files
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+
+# misc
+.DS_Store
+*.pem
